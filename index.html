@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歐洲文明的發展與擴散 - 高中地理互動教學平台</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 載入 Font Awesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* 自訂捲軸樣式，適合嵌入 Google Sites */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 熱點脈衝動畫 */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .hotspot-pulse::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background-color: #f59e0b;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: -1;
+        }
+        /* 模組切換過渡動畫 */
+        .module-panel {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- 頂部導覽列 (適合 Google Sites 內嵌視窗) -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-amber-400 uppercase">
+                        <span>108課綱部定必修地理</span>
+                        <span>•</span>
+                        <span>互動式數位探究模組</span>
+                    </div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight mt-0.5">
+                        歐洲文明的發展與擴散
+                    </h1>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3.5 py-2 text-xs md:text-sm text-indigo-100">
+                    <i class="fa-solid fa-compass text-amber-400 mr-1.5"></i>
+                    <strong>核心問題：</strong>國家間的「競爭」與「合作」如何帶動歐洲的發展？
+                </div>
+            </div>
+
+            <!-- 模組導覽分頁按鈕 -->
+            <nav class="flex overflow-x-auto gap-2 mt-4 pb-1" id="module-tabs">
+                <button onclick="switchModule('mod1')" id="tab-mod1" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-amber-500 text-slate-950 shadow-md">
+                    <i class="fa-solid fa-palette"></i>
+                    <span>1. 名畫裡的地理密碼</span>
+                </button>
+                <button onclick="switchModule('mod2')" id="tab-mod2" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white/10 text-slate-200 hover:bg-white/20">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span>2. 歐洲擴張與葡萄酒路線</span>
+                </button>
+                <button onclick="switchModule('mod3')" id="tab-mod3" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white/10 text-slate-200 hover:bg-white/20">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>3. 歐盟統合與產業分工</span>
+                </button>
+                <button onclick="switchModule('mod4')" id="tab-mod4" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white/10 text-slate-200 hover:bg-white/20">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>4. 歐盟裂痕與難民數據</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 全域訊息提示框 (取代 alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-content" class="flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium text-white bg-slate-800 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400 text-lg"></i>
+            <span id="toast-message">提示訊息</span>
+        </div>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+
+        <!-- 108課綱條目與課程資訊區塊 (依據原教案Word檔) -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-indigo-600"></i>
+                    <span>108課綱學習重點與課程對應條目</span>
+                </h2>
+                <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">部定必修高中地理 • 建議 4–5 小時</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5">
+                    <div class="font-bold text-indigo-900 mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group text-indigo-600"></i> 學習內容
+                    </div>
+                    <ul class="space-y-1 text-slate-700 leading-relaxed">
+                        <li><strong>地Cf-Ⅴ-1：</strong>自然環境與文明發展的關係。</li>
+                        <li><strong>地Cf-Ⅴ-2：</strong>工業革命與海外發展。</li>
+                        <li><strong>地Cf-Ⅴ-3：</strong>區域競爭、合作與歐盟。</li>
+                        <li><strong>地Cf-Ⅴ-4：</strong>問題探究：西方文化圈的形成與特色。</li>
+                    </ul>
+                </div>
+                <div class="bg-amber-50/60 border border-amber-100 rounded-xl p-3.5">
+                    <div class="font-bold text-amber-900 mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullseye text-amber-600"></i> 學習表現
+                    </div>
+                    <ul class="space-y-1 text-slate-700 leading-relaxed">
+                        <li><strong>地1b-Ⅴ-2：</strong>連結地理系統、地理視野與地理技能，分析地表現象的內涵。</li>
+                        <li><strong>地2b-Ⅴ-2：</strong>尊重文化的多樣性，欣賞各種人地交互作用所塑造的地景。</li>
+                        <li><strong>地3b-Ⅴ-3：</strong>從各類資料辨識現象的型態、關聯與趨勢，解讀資料蘊含的意義。</li>
+                        <li><strong>地3c-Ⅴ-1：</strong>參與小組討論，與他人共同思考資料的意義並判別資料的可靠性。</li>
+                    </ul>
+                </div>
+                <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3.5">
+                    <div class="font-bold text-emerald-900 mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-puzzle-piece text-emerald-600"></i> 核心素養與跨領域
+                    </div>
+                    <ul class="space-y-1 text-slate-700 leading-relaxed">
+                        <li><strong>社-U-A2：</strong>具備探索、思考、推理、分析、批判、統整與後設思考的素養。</li>
+                        <li><strong>社-U-B3：</strong>體會地理、歷史及各種人類生活規範間的交互影響，賞析互動背後的美感情境。</li>
+                        <li><strong>議題融入：</strong>多元文化（多U3 探討不同群體的文化觀點）。</li>
+                        <li><strong>跨領域連結：</strong>高中歷史 / L. 歐洲文化與現代世界。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 小組基本資料登錄區塊 (將自動印製於學習成果單上) -->
+        <div class="bg-gradient-to-r from-indigo-900 to-slate-900 text-white rounded-2xl p-5 shadow-md border border-indigo-700/50 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/15 pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-sm shadow">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-base font-bold tracking-wide">小組基本資料登錄</h2>
+                        <p class="text-[11px] text-indigo-200">填寫後將自動同步印製於網頁最下方的「探究歷程學習成果單 (PNG 圖檔)」上</p>
+                    </div>
+                </div>
+                <span id="group-status-badge" class="px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold self-start sm:self-auto">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i>尚未登錄組別資料
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div>
+                    <label class="block text-indigo-200 font-semibold mb-1">學校 / 班級：</label>
+                    <input type="text" id="input-class" oninput="updateGroupInfo()" placeholder="例如：高一忠班" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-white placeholder-indigo-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="block text-indigo-200 font-semibold mb-1">組別編號 / 組名：</label>
+                    <input type="text" id="input-group" oninput="updateGroupInfo()" placeholder="例如：第 3 組（歐盟探索隊）" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-white placeholder-indigo-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-indigo-200 font-semibold mb-1">組員姓名與座號：</label>
+                    <input type="text" id="input-members" oninput="updateGroupInfo()" placeholder="例如：01 王小明、05 李小華、12 陳大文、18 林美美" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-white placeholder-indigo-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             模組一：名畫裡的地理密碼 (自然環境與文明根基)
+        ====================================================================== -->
+        <section id="mod1" class="module-panel space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-bold rounded-lg mb-1">探究任務一：自然環境與文明發展</span>
+                        <h2 class="text-xl font-bold text-slate-800">畫家筆下的歐洲環境偵探</h2>
+                        <p class="text-sm text-slate-600 mt-1"><strong class="text-indigo-700">【探索起點】</strong>歐洲土地面積僅亞洲四分之一，卻能孕育出影響全球的文明。首先，讓我們透過畫家筆下的風景，點擊<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold mx-1">!</span>環境熱點尋找線索，推論歐洲多樣的地形與氣候如何奠定文明發展的根基！</p>
+                    </div>
+                    <!-- 畫作選擇器 -->
+                    <div class="flex flex-wrap gap-2" id="painting-selector">
+                        <button onclick="selectPainting(0)" class="painting-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">畫作 A：霧氣下的國會大廈</button>
+                        <button onclick="selectPainting(1)" class="painting-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">畫作 B：尼斯的天使灣</button>
+                        <button onclick="selectPainting(2)" class="painting-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">畫作 C：荷蘭的風車</button>
+                        <button onclick="selectPainting(3)" class="painting-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">畫作 H：那維亞山谷</button>
+                    </div>
+                </div>
+
+                <!-- 互動偵探工作區 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- 左側：互動名畫畫布 (佔 7 欄) -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-300 shadow-inner aspect-[4/3] group">
+                            <img id="painting-img" src="" alt="歐洲名畫" class="w-full h-full object-cover transition-transform duration-500">
+                            
+                            <!-- 動態熱點容器 -->
+                            <div id="hotspot-container" class="absolute inset-0"></div>
+
+                            <!-- 畫作資訊浮動標籤 -->
+                            <div class="absolute bottom-3 left-3 right-3 bg-slate-900/85 backdrop-blur-md text-white px-4 py-2.5 rounded-xl flex flex-wrap justify-between items-center gap-2 text-xs">
+                                <div>
+                                    <span id="painting-title" class="font-bold text-amber-400 text-sm">霧氣下的國會大廈 (1903)</span>
+                                    <span id="painting-artist" class="text-slate-300 ml-2">作者：莫內 Claude Monet</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a id="painting-museum-link" href="https://www.metmuseum.org/art/collection/search/437128" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> 館藏原畫
+                                    </a>
+                                    <span class="bg-white/20 px-2 py-1 rounded-lg text-[11px] hidden sm:inline">點擊黃色圓點檢視線索</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 熱點線索顯示卡 -->
+                        <div id="clue-display" class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <div>
+                                <h4 id="clue-title" class="text-sm font-bold text-amber-900">請點擊畫作上的黃色偵探熱點</h4>
+                                <p id="clue-desc" class="text-xs text-amber-800 mt-1 leading-relaxed">觀察畫作中的天氣狀態、地表起伏、植被景觀與建築特色，這些都是推論歐洲地理分區的重要線索！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側：地理特徵推論表單 (佔 5 欄) -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2 text-base border-b border-slate-200 pb-2.5">
+                                <i class="fa-solid fa-clipboard-check text-indigo-600"></i>
+                                <span>地理環境推論檢核</span>
+                            </h3>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">1. 推論所屬「氣候類型」：</label>
+                                <select id="quiz-climate" class="w-full rounded-xl border-slate-300 bg-white px-3.5 py-2.5 text-sm border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">-- 請選擇氣候區 --</option>
+                                    <option value="oceanic">溫帶海洋性氣候（終年有雨、多雲霧）</option>
+                                    <option value="mediterranean">溫帶地中海型氣候（夏乾冬雨、陽光充足）</option>
+                                    <option value="highland">高地氣候（地勢高聳、終年積雪）</option>
+                                    <option value="continental">溫帶大陸性氣候（年溫差大、針葉林廣布）</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">2. 推論主要「地形或海岸特徵」：</label>
+                                <select id="quiz-terrain" class="w-full rounded-xl border-slate-300 bg-white px-3.5 py-2.5 text-sm border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">-- 請選擇地形/海岸 --</option>
+                                    <option value="estuary">河口與低平平原（利於航運與都市發展）</option>
+                                    <option value="coast_bay">岩岸海灣與背山面海坡地</option>
+                                    <option value="polder">低地與海埔新生地（需風車排水）</option>
+                                    <option value="alpine">新期褶曲高山與冰河谷地</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">3. 推論該畫作最可能位於歐洲何處？</label>
+                                <select id="quiz-location" class="w-full rounded-xl border-slate-300 bg-white px-3.5 py-2.5 text-sm border focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">-- 請選擇國家/地區 --</option>
+                                    <option value="uk">英國倫敦（泰晤士河畔）</option>
+                                    <option value="france_south">法國南部（地中海蔚藍海岸）</option>
+                                    <option value="netherlands">荷蘭（萊茵河三角洲低地）</option>
+                                    <option value="alps">義法邊境（阿爾卑斯山區）</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-200">
+                            <button onclick="checkPaintingAnswer()" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-check-double"></i>
+                                <span>提交地理推論並核對答案</span>
+                            </button>
+                            <div id="painting-feedback" class="hidden mt-3 p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模組一底部轉場導引 -->
+            <div class="bg-gradient-to-r from-indigo-50 to-rose-50 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-slate-700 leading-relaxed">
+                    <span class="font-bold text-indigo-800"><i class="fa-solid fa-route mr-1"></i>學習脈絡銜接：</span>
+                    掌握了歐洲優良的農牧與港灣環境條件後，<strong>接著</strong>，隨著人口成長與工業革命動力升級，歐洲各國開始向海外尋求資源與市場……
+                </div>
+                <button onclick="switchModule('mod2')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-sm whitespace-nowrap transition flex items-center gap-1.5">
+                    <span>前往 2. 歐洲擴張與葡萄酒路線</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             模組二：歐洲擴張的時空軌跡 (歷史事件排序 + 葡萄酒擴散路線)
+        ====================================================================== -->
+        <section id="mod2" class="module-panel hidden space-y-6">
+            <!-- 子活動 2-1：歷史畫作時序排列 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 bg-rose-50 text-rose-700 text-xs font-bold rounded-lg mb-1">探究任務二-1：工業革命與海外發展</span>
+                    <h2 class="text-xl font-bold text-slate-800">歐洲擴張與轉變的歷史時間軸</h2>
+                    <p class="text-sm text-slate-600 mt-1"><strong class="text-rose-700">【承上啟下】</strong>在優越的自然環境基礎上，歐洲自大航海時代與工業革命後實力大增。以下 6 幅畫作記錄了歐洲走向現代與海外擴張的關鍵轉折，請為每幅畫作選擇對應的<strong>「歷史發展階段」</strong>，釐清事件因果順序！</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6" id="history-cards-container">
+                    <!-- 由 JS 動態生成 6 張歷史事件卡片 -->
+                </div>
+
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs text-slate-600">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>
+                        <strong>思考引導：</strong>新航路發現帶來資源與市場 → 促成工業革命動力升級 → 為爭奪原料引發殖民與戰爭。
+                    </div>
+                    <button onclick="checkHistoryOrder()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-sm whitespace-nowrap transition">
+                        驗證歷史事件配對
+                    </button>
+                </div>
+            </div>
+
+            <!-- 子活動 2-2：葡萄酒因誰而來？(互動傳播路線與酒標解析) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 bg-purple-50 text-purple-700 text-xs font-bold rounded-lg mb-1">探究任務二-2：西方文化圈的形成與擴散</span>
+                        <h2 class="text-xl font-bold text-slate-800">微醺的全球化：釀酒葡萄的跨洲傳播</h2>
+                        <p class="text-sm text-slate-600 mt-1">點擊下方不同世紀按鈕，觀察歐洲釀酒葡萄如何隨著宗教與殖民船隊擴散至全球新世界產區！</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setWineCentury(16)" id="wine-btn-16" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white shadow-sm">16 世紀</button>
+                        <button onclick="setWineCentury(17)" id="wine-btn-17" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">17 世紀</button>
+                        <button onclick="setWineCentury(18)" id="wine-btn-18" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">18 世紀</button>
+                        <button onclick="setWineCentury(19)" id="wine-btn-19" class="wine-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">19 世紀</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- 動態航線資訊卡 (佔 7 欄) -->
+                    <div class="lg:col-span-7 bg-gradient-to-br from-purple-950 to-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between">
+                                <span id="wine-century-badge" class="px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">16 世紀 (1524–1530)</span>
+                                <span class="text-xs text-purple-300"><i class="fa-solid fa-church mr-1"></i>推力：基督宗教聖餐禮需求與大航海</span>
+                            </div>
+                            <h3 id="wine-route-title" class="text-xl font-bold mt-4 text-amber-300">南歐伊比利半島 → 中南美洲（墨西哥、秘魯、智利）</h3>
+                            <p id="wine-route-desc" class="text-sm text-slate-200 mt-3 leading-relaxed">
+                                西班牙與葡萄牙征服者及天主教傳教士抵達美洲後，為舉行彌撒聖餐禮，將歐亞種釀酒葡萄引入墨西哥（1524）與秘魯（1527），隨後向南擴散至氣候相似的智利中央谷地，奠定南美葡萄酒產業基礎。
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-6 pt-4 border-t border-white/15 grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-white/10 rounded-xl p-2.5">
+                                <div class="text-[11px] text-purple-300">主導歐洲區域</div>
+                                <div id="wine-origin" class="text-sm font-bold mt-0.5">南歐（西、葡）</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-2.5">
+                                <div class="text-[11px] text-purple-300">擴散目的地</div>
+                                <div id="wine-dest" class="text-sm font-bold mt-0.5">中南美洲</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-2.5">
+                                <div class="text-[11px] text-purple-300">適宜氣候條件</div>
+                                <div class="text-sm font-bold mt-0.5 text-amber-400">地中海型氣候</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 新世界酒標解碼互動 (佔 5 欄) -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-wine-bottle text-purple-600"></i>
+                            <span>新世界酒標地理密碼解讀</span>
+                        </h3>
+                        <div class="space-y-3">
+                            <!-- 酒標甲 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <img id="wine-label-a-img" src="" alt="VICUÑA 酒標" class="w-14 h-20 object-contain rounded-lg border border-slate-200 bg-slate-50 shrink-0 shadow-sm">
+                                    <div>
+                                        <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">酒標甲：VICUÑA</span>
+                                        <p class="text-xs text-slate-500 mt-1">酒標印有安第斯山脈特有動物圖騰與 Cabernet Sauvignon 品種。</p>
+                                    </div>
+                                </div>
+                                <select onchange="checkWineLabel(this, 'chile')" class="rounded-lg border-slate-300 text-xs py-1.5 px-2.5 border bg-slate-50 font-semibold shrink-0">
+                                    <option value="">猜產國？</option>
+                                    <option value="chile">智利 (Chile)</option>
+                                    <option value="australia">澳洲 (Australia)</option>
+                                    <option value="southafrica">南非</option>
+                                </select>
+                            </div>
+                            <!-- 酒標乙 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <img id="wine-label-b-img" src="" alt="Yellow Tail 酒標" class="w-14 h-20 object-contain rounded-lg border border-slate-200 bg-slate-50 shrink-0 shadow-sm">
+                                    <div>
+                                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">酒標乙：Yellow Tail</span>
+                                        <p class="text-xs text-slate-500 mt-1">酒標繪有原住民風格跳躍動物圖騰，採用現代大量釀造技術。</p>
+                                    </div>
+                                </div>
+                                <select onchange="checkWineLabel(this, 'australia')" class="rounded-lg border-slate-300 text-xs py-1.5 px-2.5 border bg-slate-50 font-semibold shrink-0">
+                                    <option value="">猜產國？</option>
+                                    <option value="chile">智利 (Chile)</option>
+                                    <option value="australia">澳洲 (Australia)</option>
+                                    <option value="usa">美國加州</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-indigo-50 rounded-xl text-xs text-indigo-900 leading-relaxed">
+                            <strong><i class="fa-solid fa-circle-info mr-1"></i>地理概念連結：</strong>新世界葡萄酒產區（智利、美國加州、南非開普敦、澳洲西南部）皆位於<strong>南北緯 30°～40° 大陸西岸</strong>，與南歐同樣具備夏乾冬雨的<strong>溫帶地中海型氣候</strong>！
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模組二底部轉場導引 -->
+            <div class="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-slate-700 leading-relaxed">
+                    <span class="font-bold text-purple-800"><i class="fa-solid fa-route mr-1"></i>學習脈絡銜接：</span>
+                    歐洲透過海外擴張將文化散播至全球，<strong>然而</strong>，各國對殖民地與資源的激烈競爭卻引爆了兩次世界大戰。為了從戰後廢墟中復興，歐洲國家決定放下仇恨走向「統合」……
+                </div>
+                <button onclick="switchModule('mod3')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm whitespace-nowrap transition flex items-center gap-1.5">
+                    <span>前往 3. 歐盟統合與產業分工</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             模組三：歐盟統合與產業分工 (四階段演進 + 福斯汽車空間分工)
+        ====================================================================== -->
+        <section id="mod3" class="module-panel hidden space-y-6">
+            <!-- 子活動 3-1：歐洲結盟的歷程 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg mb-1">探究任務三-1：區域競爭與合作</span>
+                    <h2 class="text-xl font-bold text-slate-800">從戰後廢墟到單一市場：歐洲統合四部曲</h2>
+                    <p class="text-sm text-slate-600 mt-1"><strong class="text-blue-700">【由競轉合】</strong>經歷兩次世界大戰的重創後，歐洲各國體認到「唯有合作才能共榮」。請檢視以下四個階段，觀察歐洲如何一步步打破國界壁壘，從經濟合作邁向貨幣與東擴統合。</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="rounded-2xl border-2 border-blue-100 bg-blue-50/40 p-4 hover:border-blue-400 transition">
+                        <div class="text-xs font-bold text-blue-600">STAGE 1 • 1951–1966</div>
+                        <h3 class="text-base font-bold text-slate-800 mt-1">初步統合期</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">簽訂《歐洲煤鋼共同體條約》，透過關稅同盟取消法、德等六國煤鐵貿易壁壘。</p>
+                        <div class="mt-3 pt-2.5 border-t border-blue-200/60 text-xs font-bold text-blue-800">
+                            <i class="fa-solid fa-trophy text-amber-500 mr-1"></i>成果：關稅同盟、建立共同市場
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border-2 border-indigo-100 bg-indigo-50/40 p-4 hover:border-indigo-400 transition">
+                        <div class="text-xs font-bold text-indigo-600">STAGE 2 • 1967–1992</div>
+                        <h3 class="text-base font-bold text-slate-800 mt-1">歐洲共同體時期</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">合併成立歐洲共同體(EC)，並於1985年簽署《申根公約》，取消締約國邊境管制。</p>
+                        <div class="mt-3 pt-2.5 border-t border-indigo-200/60 text-xs font-bold text-indigo-800">
+                            <i class="fa-solid fa-trophy text-amber-500 mr-1"></i>成果：人員、商品自由流通
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border-2 border-amber-100 bg-amber-50/40 p-4 hover:border-amber-400 transition">
+                        <div class="text-xs font-bold text-amber-700">STAGE 3 • 1993–2003</div>
+                        <h3 class="text-base font-bold text-slate-800 mt-1">歐盟正式成立期</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">《馬斯垂克條約》生效，歐盟(EU)正式誕生，並於1999/2002年推出單一貨幣。</p>
+                        <div class="mt-3 pt-2.5 border-t border-amber-200/60 text-xs font-bold text-amber-900">
+                            <i class="fa-solid fa-trophy text-amber-500 mr-1"></i>成果：歐元問世、降低匯兌成本
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border-2 border-emerald-100 bg-emerald-50/40 p-4 hover:border-emerald-400 transition">
+                        <div class="text-xs font-bold text-emerald-700">STAGE 4 • 2004–至今</div>
+                        <h3 class="text-base font-bold text-slate-800 mt-1">歐盟東擴期</h3>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">波蘭、匈牙利、捷克等東歐10國加入，提供充沛且相對低廉的高素質勞動力。</p>
+                        <div class="mt-3 pt-2.5 border-t border-emerald-200/60 text-xs font-bold text-emerald-900">
+                            <i class="fa-solid fa-trophy text-amber-500 mr-1"></i>成果：產業鏈重組、經濟規模擴大
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 探究任務三-1 互動活動：歐洲統合里程碑配對挑戰 -->
+                <div class="mt-6 bg-blue-50/70 border border-blue-200 rounded-2xl p-5">
+                    <div class="flex items-center gap-2 text-blue-950 font-bold text-sm mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-timeline"></i></span>
+                        <span>互動挑戰 3-1：歐洲統合里程碑配對測驗</span>
+                    </div>
+                    <p class="text-xs text-slate-700 mb-4 leading-relaxed">
+                        請根據上方四個階段的演進邏輯，為下列三項重要整合事件選擇正確的所屬階段：
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-3.5 rounded-xl border border-blue-100">
+                            <label class="block text-xs font-bold text-slate-800 mb-2">
+                                1. 旅客從法國開車前往德國與荷蘭旅遊，完全不需要經過海關檢查護照：
+                            </label>
+                            <select id="eu-stage-q1" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-medium text-slate-700">
+                                <option value="">-- 選擇對應統合階段 --</option>
+                                <option value="s1">STAGE 1：初步統合期（煤鋼關稅同盟）</option>
+                                <option value="s2">STAGE 2：歐洲共同體時期（申根公約）</option>
+                                <option value="s3">STAGE 3：歐盟正式成立期（歐元誕生）</option>
+                                <option value="s4">STAGE 4：歐盟東擴期（納入前共產國家）</option>
+                            </select>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-blue-100">
+                            <label class="block text-xs font-bold text-slate-800 mb-2">
+                                2. 跨國企業在法、德、義之間進行貿易時，無需承擔匯率波動與換匯手續費：
+                            </label>
+                            <select id="eu-stage-q2" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-medium text-slate-700">
+                                <option value="">-- 選擇對應統合階段 --</option>
+                                <option value="s1">STAGE 1：初步統合期（煤鋼關稅同盟）</option>
+                                <option value="s2">STAGE 2：歐洲共同體時期（申根公約）</option>
+                                <option value="s3">STAGE 3：歐盟正式成立期（歐元誕生）</option>
+                                <option value="s4">STAGE 4：歐盟東擴期（納入前共產國家）</option>
+                            </select>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-blue-100">
+                            <label class="block text-xs font-bold text-slate-800 mb-2">
+                                3. 為了將昔日引發戰爭的「軍火工業原料」置於共同管理下，法德等六國簽署首份條約：
+                            </label>
+                            <select id="eu-stage-q3" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-medium text-slate-700">
+                                <option value="">-- 選擇對應統合階段 --</option>
+                                <option value="s1">STAGE 1：初步統合期（煤鋼關稅同盟）</option>
+                                <option value="s2">STAGE 2：歐洲共同體時期（申根公約）</option>
+                                <option value="s3">STAGE 3：歐盟正式成立期（歐元誕生）</option>
+                                <option value="s4">STAGE 4：歐盟東擴期（納入前共產國家）</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <button onclick="checkEuStagesQuiz()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition self-start">
+                            <i class="fa-solid fa-check-double mr-1"></i>驗證統合階段配對
+                        </button>
+                        <div id="eu-stage-feedback" class="hidden text-xs p-3 rounded-xl flex-1 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子活動 3-2：福斯汽車集團 (Volkswagen) 歐洲產業空間分工 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-lg mb-1">探究任務三-2：區域統合下的空間分工</span>
+                        <h2 class="text-xl font-bold text-slate-800">福斯汽車集團 (Volkswagen) 歐洲工廠布局分析</h2>
+                        <p class="text-sm text-slate-600 mt-1">篩選「西歐核心區」與「東歐新興會員國」的工廠數據，比較兩者在<strong>員工人數規模</strong>與<strong>生產項目</strong>上的差異！</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="filterVW('all')" id="vw-btn-all" class="vw-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">全部工廠 (7)</button>
+                        <button onclick="filterVW('west')" id="vw-btn-west" class="vw-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">西歐老牌會員國</button>
+                        <button onclick="filterVW('east')" id="vw-btn-east" class="vw-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">東歐東擴會員國</button>
+                    </div>
+                </div>
+
+                <!-- 工廠數據表格 -->
+                <div class="overflow-x-auto mt-5">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                                <th class="py-3 px-4 rounded-tl-xl">區域分組</th>
+                                <th class="py-3 px-4">設廠國家</th>
+                                <th class="py-3 px-4">廠名</th>
+                                <th class="py-3 px-4">員工人數</th>
+                                <th class="py-3 px-4 rounded-tr-xl">主要生產項目與品牌定位</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vw-table-body" class="text-sm divide-y divide-slate-100">
+                            <!-- 由 JS 動態渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 空間分工歸納提示 -->
+                <div class="mt-5 bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="text-xs text-emerald-900 leading-relaxed">
+                        <strong><i class="fa-solid fa-industry mr-1"></i>空間分工規律發現：</strong>
+                        西歐（英、義、德）工廠員工人數較精簡，專注於<strong>頂級豪華車/超跑研發與品牌（如 Bentley、Lamborghini、Ducati）</strong>；東歐（捷克、斯洛伐克、匈牙利、波蘭）利用歐盟關稅同盟與較低工資優勢，設立<strong>萬人級大型組裝廠與引擎/商用車基地</strong>！
+                    </div>
+                </div>
+
+                <!-- 探究任務三-2 互動活動：福斯集團設廠區位規劃師 -->
+                <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <div class="flex items-center gap-2 text-slate-900 font-bold text-sm mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-chess-knight"></i></span>
+                        <span>互動挑戰 3-2：福斯集團歐洲擴廠區位決策模擬</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                        假設你是福斯汽車集團的「歐洲區位策略總監」，請根據歐盟內部的空間分工優勢，為以下兩項新投資案選擇最適合的設廠國家：
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">專案 A：頂級豪華跑車研發設計中心</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mb-2.5">需求條件：深厚的汽車工藝歷史、高階研發人才與頂級品牌群聚效應（對工資成本較不敏感）。</p>
+                            <select id="vw-sim-q1" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-semibold text-slate-700">
+                                <option value="">-- 選擇最適合的設廠國家 --</option>
+                                <option value="italy_uk">義大利或英國（西歐老牌汽車工藝重鎮）</option>
+                                <option value="poland">波蘭（東歐大規模商用車與零件基地）</option>
+                                <option value="slovakia">斯洛伐克（東歐大型組裝基地）</option>
+                            </select>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">專案 B：平價國民電動車萬人級組裝廠</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mb-2.5">需求條件：須位於歐盟關稅同盟內（零關稅銷往西歐）、具備充足且工資相對低廉的技術勞工。</p>
+                            <select id="vw-sim-q2" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-semibold text-slate-700">
+                                <option value="">-- 選擇最適合的設廠國家 --</option>
+                                <option value="uk">英國（工資高昂且已退出歐盟關稅同盟）</option>
+                                <option value="czech_hun">捷克或匈牙利（東歐東擴會員國，具工資與零關稅優勢）</option>
+                                <option value="switzerland">瑞士（非歐盟成員國且人力成本極高）</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <button onclick="checkVwSimQuiz()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition self-start">
+                            <i class="fa-solid fa-check-double mr-1"></i>提交區位決策並檢視評估
+                        </button>
+                        <div id="vw-sim-feedback" class="hidden text-xs p-3 rounded-xl flex-1 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模組三底部轉場導引 -->
+            <div class="bg-gradient-to-r from-emerald-50 to-orange-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-slate-700 leading-relaxed">
+                    <span class="font-bold text-emerald-800"><i class="fa-solid fa-route mr-1"></i>學習脈絡銜接：</span>
+                    歐盟東擴雖帶來產業分工與經濟成長，<strong>但是</strong>，當會員國數量不斷增加、外部難民潮湧入時，「歐盟共同政策」與「各國自身利益」開始產生劇烈衝突……
+                </div>
+                <button onclick="switchModule('mod4')" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm whitespace-nowrap transition flex items-center gap-1.5">
+                    <span>前往 4. 歐盟裂痕與難民數據</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             模組四：歐盟裂痕與難民數據 (2015難民危機 + 哥本哈根標準)
+        ====================================================================== -->
+        <section id="mod4" class="module-panel hidden space-y-6">
+            <!-- 子活動 4-1：2015 難民危機互動數據儀表板 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 bg-orange-50 text-orange-700 text-xs font-bold rounded-lg mb-1">探究任務四-1：共同政策 vs. 國家利益</span>
+                        <h2 class="text-xl font-bold text-slate-800">2015 歐洲難民危機：實際湧入 vs. 配額負擔</h2>
+                        <p class="text-sm text-slate-600 mt-1"><strong class="text-orange-700">【合作下的考驗】</strong>雖然單一市場帶動了經濟繁榮，但面對 2015 年湧入的大量難民，各國在「分攤責任」上卻出現嚴重分歧。切換下方排序模式，觀察哪些國家承受了遠超配額的壓力！</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="renderRefugeeChart('actual')" id="ref-btn-actual" class="ref-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm">依「實際難民數」排序</button>
+                        <button onclick="renderRefugeeChart('quota')" id="ref-btn-quota" class="ref-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">依「應分配配額」排序</button>
+                        <button onclick="renderRefugeeChart('overload')" id="ref-btn-overload" class="ref-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">依「超額負擔比例」排序</button>
+                    </div>
+                </div>
+
+                <!-- 互動視覺化長條圖區 -->
+                <div class="mt-6 space-y-3" id="refugee-bars-container">
+                    <!-- 由 JS 動態生成長條圖 -->
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-6 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span>
+                        <span>2015 當年實際申請難民人數</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-sm bg-slate-400 inline-block"></span>
+                        <span>依 GDP 與人口計算之應分配人數</span>
+                    </div>
+                    <div class="ml-auto text-slate-700 font-medium">
+                        * 數據來源：Eurostat (2015 European Migrant Crisis)
+                    </div>
+                </div>
+
+                <!-- 探究任務四-1 互動活動：歐盟高峰會危機應變決策 -->
+                <div class="mt-6 bg-orange-50/70 border border-orange-200 rounded-2xl p-5">
+                    <div class="flex items-center gap-2 text-orange-900 font-bold text-sm mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-orange-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-gavel"></i></span>
+                        <span>互動挑戰 4-1：歐盟高峰會危機應變室</span>
+                    </div>
+                    <p class="text-xs text-slate-700 mb-4 leading-relaxed">
+                        請根據上方數據圖表，模擬扮演「歐盟執委會專員」，分析各國在難民危機中採取不同立場的地理與政治原因：
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-orange-100">
+                            <label class="block text-xs font-bold text-slate-800 mb-2">
+                                1. 觀察「超額負擔比例」排序，為何「匈牙利」的實際申請人數高達配額近 10 倍，促使其興建邊境圍籬並強烈反對強制配額？
+                            </label>
+                            <select id="crisis-q1" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-medium text-slate-700">
+                                <option value="">-- 請選擇最合理的地理推論 --</option>
+                                <option value="route">位於「西巴爾幹路徑」進入申根區的第一線門戶，大量中東難民首當其衝湧入</option>
+                                <option value="gdp">匈牙利為歐盟 GDP 最高的國家，主動提出最高額的收容配額</option>
+                                <option value="island">匈牙利四面環海，難民只能透過海運集中登陸該國港口</option>
+                            </select>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-orange-100">
+                            <label class="block text-xs font-bold text-slate-800 mb-2">
+                                2. 波蘭、捷克等東歐國家拒絕接受歐盟強制分配的難民，這反映出歐盟在統合過程中面臨哪種核心衝突？
+                            </label>
+                            <select id="crisis-q2" class="w-full rounded-lg border-slate-300 bg-slate-50 text-xs py-2 px-2.5 border font-medium text-slate-700">
+                                <option value="">-- 請選擇核心衝突概念 --</option>
+                                <option value="currency">單一貨幣歐元的匯率波動過大，導致東歐無法印製鈔票</option>
+                                <option value="sovereignty">「超國家組織的共同政策」與「個別會員國的主權及國家利益」產生牴觸</option>
+                                <option value="tariff">東歐國家希望恢復煤鋼關稅壁壘，退出歐盟單一市場</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <button onclick="checkRefugeeCrisisQuiz()" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition self-start">
+                            <i class="fa-solid fa-check-double mr-1"></i>提交危機分析判斷
+                        </button>
+                        <div id="crisis-feedback" class="hidden text-xs p-3 rounded-xl flex-1 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子活動 4-2：歐盟東擴門檻—哥本哈根標準檢核 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg mb-1">探究任務四-2：歐盟擴張的門檻與難題</span>
+                    <h2 class="text-xl font-bold text-slate-800">想要加入歐盟？必須通過「哥本哈根標準」</h2>
+                    <p class="text-sm text-slate-600 mt-1">阿爾巴尼亞、蒙特內哥羅、塞爾維亞、土耳其等候選國，為何遲遲無法順利入盟？先檢視歐盟設定的三大入會門檻，再到下方進行<strong>「入會審查官模擬考」</strong>：</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold mb-2.5">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm">1. 政治標準</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">必須具備穩定的民主制度、保障人權與法治精神，並尊重與保護少數族群權益（例如土耳其庫德族議題與人權爭議）。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-2.5">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm">2. 經濟標準</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">必須具備健全運作的市場經濟體制，且有能力承受歐盟單一市場內部高度競爭的壓力，避免拖累歐元區財政。</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-2.5">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm">3. 法律標準</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">必須有能力承擔會員國義務，將歐盟既有的共同法律、環保規範與政策框架完整納入國內法。</p>
+                    </div>
+                </div>
+
+                <!-- 探究任務四-2 互動活動：歐盟入會審查官模擬考 -->
+                <div class="mt-6 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-200/60 pb-3 mb-4">
+                        <div class="flex items-center gap-2 text-indigo-950 font-bold text-sm">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-stamp"></i></span>
+                            <span>互動挑戰 4-2：歐盟入會審查官模擬考</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5" id="candidate-tabs">
+                            <button onclick="selectCandidate(0)" class="cand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm">土耳其 (Turkey)</button>
+                            <button onclick="selectCandidate(1)" class="cand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-indigo-100">塞爾維亞 (Serbia)</button>
+                            <button onclick="selectCandidate(2)" class="cand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-indigo-100">阿爾巴尼亞 (Albania)</button>
+                            <button onclick="selectCandidate(3)" class="cand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-indigo-100">蒙特內哥羅 (Montenegro)</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                        <!-- 左側：候選國情資檔案 (7欄) -->
+                        <div class="lg:col-span-7 bg-white rounded-xl p-4 border border-indigo-100 shadow-xs">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 id="cand-name" class="text-base font-bold text-slate-800">土耳其 (Turkey)</h4>
+                                <span id="cand-status" class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full">1999年成為候選國（談判凍結中）</span>
+                            </div>
+                            <p id="cand-dossier" class="text-xs text-slate-600 leading-relaxed">
+                                橫跨歐亞兩洲、人口超過 8,500 萬的大國。近年因總統集權修憲引發民主倒退疑慮、庫德族少數族群人權爭議，加上與歐盟成員國賽普勒斯的領土與主權爭端，且高通膨使其經濟波動劇烈。
+                            </p>
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-2 text-[11px] text-indigo-700 font-semibold">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                <span id="cand-hint">審查提示：請留意該國在「民主與少數族群保障」以及「物價與市場穩定度」上的問題。</span>
+                            </div>
+                        </div>
+
+                        <!-- 右側：審查官勾選欠缺標準 (5欄) -->
+                        <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-indigo-100">
+                            <div class="text-xs font-bold text-slate-800 mb-2.5">請勾選該國目前「最明顯未達標」的項目（可複選）：</div>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" id="chk-pol" value="political" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span><strong>政治標準</strong>（民主法治、人權、少數族群保護）</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" id="chk-eco" value="economic" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span><strong>經濟標準</strong>（市場經濟穩定度、單一市場競爭力）</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" id="chk-law" value="legal" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span><strong>法律標準</strong>（司法獨立、打擊貪腐、落實歐盟法規）</span>
+                                </label>
+                            </div>
+                            <button onclick="checkCandidateReview()" class="mt-3 w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-xs transition shadow-sm">
+                                <i class="fa-solid fa-clipboard-check mr-1"></i>送出審查報告並檢視解析
+                            </button>
+                            <div id="cand-feedback" class="hidden mt-2.5 p-2.5 rounded-lg text-[11px] leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模組四底部總結回顧導引 -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+                <div class="text-xs text-slate-200 leading-relaxed">
+                    <span class="font-bold text-amber-400"><i class="fa-solid fa-flag-checkered mr-1"></i>單元總結與核心問題回顧：</span>
+                    <strong>綜上所述</strong>，歐洲從「自然環境奠基」→「海外擴張競爭」→「戰後統合共榮」→「面臨內部裂痕與東擴門檻」，展現了國家間<strong>競爭與合作</strong>的動態平衡。
+                </div>
+                <button onclick="switchModule('mod1')" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-xl shadow-sm whitespace-nowrap transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>回到 1. 名畫裡的地理密碼</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             學習歷程檔案輸出：一鍵生成「探究歷程學習成果單 (PNG 圖檔)」
+        ====================================================================== -->
+        <section class="mt-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <span class="inline-block px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg mb-1">學習歷程檔案輸出</span>
+                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-file-image text-indigo-600"></i>
+                        <span>一鍵生成「探究歷程學習成果單 (PNG 圖檔)」</span>
+                    </h2>
+                    <p class="text-xs text-slate-600 mt-1">完成各模組探究挑戰並填寫下方小組總結心得後，即可一鍵匯出專屬學習單圖檔，供課堂繳交或上傳學習歷程檔案！</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold bg-slate-100 px-3.5 py-2 rounded-xl text-slate-700 self-start md:self-auto">
+                    <span>目前任務完成度：</span>
+                    <span id="progress-counter" class="text-indigo-600 text-sm">0 / 6 項</span>
+                </div>
+            </div>
+
+            <!-- 即時任務進度燈號列 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-4 text-xs">
+                <div id="badge-t1" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-circle"></i><span>1. 名畫地理推論</span>
+                </div>
+                <div id="badge-t2" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-circle"></i><span>2-1. 歷史事件配對</span>
+                </div>
+                <div id="badge-t3" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-circle"></i><span>2-2. 葡萄酒標解碼</span>
+                </div>
+                <div id="badge-t4" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-circle"></i><span>3. 歐盟統合與分工</span>
+                </div>
+                <div id="badge-t5" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-circle"></i><span>4-1. 難民危機應變</span>
+                </div>
+                <div id="badge-t6" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-circle"></i><span>4-2. 哥本哈根審查</span>
+                </div>
+            </div>
+
+            <!-- 核心問題小組總結撰寫區 -->
+            <div class="mt-5">
+                <label for="input-reflection" class="block text-xs font-bold text-slate-800 mb-1.5">
+                    <i class="fa-solid fa-pen-nib text-indigo-600 mr-1"></i>
+                    小組核心問題總結反思（將自動印製於成果單上）：「國家間的『競爭』與『合作』如何帶動歐洲的發展？」
+                </label>
+                <textarea id="input-reflection" rows="3" placeholder="請輸入你們小組對本單元核心問題的觀察與結論（例如：歐洲早期因自然環境與工業革命展開海外競爭，戰後透過煤鋼共同體與歐盟走向經濟合作，但面對難民潮與東擴時仍須平衡國家利益與共同政策…）" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+            </div>
+
+            <!-- 生成與下載按鈕列 -->
+            <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button onclick="generatePortfolioPNG()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                    <span>一鍵生成並預覽「探究歷程學習成果單 (PNG)」</span>
+                </button>
+                <span class="text-[11px] text-slate-500">
+                    <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>圖檔於瀏覽器本機即時運算生成，支援手機、平板與電腦直接儲存
+                </span>
+            </div>
+
+            <!-- PNG 預覽與下載區 -->
+            <div id="portfolio-preview-box" class="hidden mt-6 pt-6 border-t border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-image text-emerald-600"></i>
+                        <span>學習成果單預覽（點擊右側按鈕即可下載 PNG 圖檔）</span>
+                    </h3>
+                    <a id="download-png-btn" href="#" download="歐洲文明的發展與擴散_探究歷程學習成果單.png" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>下載 PNG 學習成果單</span>
+                    </a>
+                </div>
+                <div class="bg-slate-100 p-4 rounded-2xl border border-slate-300 flex justify-center overflow-x-auto">
+                    <img id="portfolio-preview-img" src="" alt="探究歷程學習成果單預覽" class="max-w-full h-auto rounded-lg shadow-lg border border-slate-200">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾版權與教學說明 -->
+    <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-8 space-y-1">
+        <div class="font-bold text-slate-700">製作者：地理學科中心教學資源研發團隊</div>
+        <div class="text-slate-400">108課綱部定必修高中地理數位互動教案模組 • 原教案研發教師：王耀輝（林口高中）、廖俊瑋（師大附中）、呂展曄（桃園高中）</div>
+    </footer>
+
+    <!-- =====================================================================
+         互動邏輯腳本 (JavaScript)
+    ====================================================================== -->
+    <script>
+        // --- 1. 模組分頁切換 ---
+        function switchModule(modId) {
+            // 隱藏所有面板
+            document.querySelectorAll('.module-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // 顯示目標面板
+            const target = document.getElementById(modId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // 更新按鈕樣式
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-white/10', 'text-slate-200');
+            });
+            const activeBtn = document.getElementById('tab-' + modId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/10', 'text-slate-200');
+                activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md');
+            }
+
+            // 自動平滑捲動回頁面頂部，方便閱讀新任務導言
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 2. 全域 Toast 提示框 ---
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const content = document.getElementById('toast-content');
+            const icon = document.getElementById('toast-icon');
+            const message = document.getElementById('toast-message');
+
+            message.textContent = msg;
+            if (type === 'success') {
+                content.className = 'flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium text-white bg-emerald-700 border border-emerald-500';
+                icon.className = 'fa-solid fa-circle-check text-emerald-300 text-lg';
+            } else if (type === 'error') {
+                content.className = 'flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium text-white bg-rose-700 border border-rose-500';
+                icon.className = 'fa-solid fa-circle-exclamation text-rose-300 text-lg';
+            } else {
+                content.className = 'flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium text-white bg-slate-800 border border-slate-700';
+                icon.className = 'fa-solid fa-circle-info text-amber-400 text-lg';
+            }
+
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // --- 3. 模組一：名畫偵探資料與互動 ---
+        function createArtSvgDataUri(type) {
+            const svgs = {
+                london: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+                    <defs>
+                        <linearGradient id="fogSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>
+                        <linearGradient id="thames" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+                    </defs>
+                    <rect width="800" height="420" fill="url(#fogSky)"/>
+                    <circle cx="220" cy="180" r="55" fill="#fef08a" opacity="0.45"/>
+                    <g fill="#475569" opacity="0.75">
+                        <rect x="420" y="260" width="260" height="160"/>
+                        <polygon points="560,90 578,160 596,90 596,420 560,420"/>
+                        <polygon points="578,60 568,100 588,100"/>
+                        <polygon points="440,180 455,260 425,260"/>
+                        <polygon points="480,200 492,260 468,260"/>
+                        <polygon points="640,160 658,260 622,260"/>
+                    </g>
+                    <rect y="420" width="800" height="180" fill="url(#thames)"/>
+                    <g fill="#1e293b" opacity="0.8">
+                        <path d="M140,470 Q180,485 220,470 L205,485 L155,485 Z"/>
+                        <polygon points="180,420 180,468 205,465"/>
+                        <path d="M340,490 Q370,502 400,490 L390,502 L350,502 Z"/>
+                    </g>
+                    <rect width="800" height="600" fill="#cbd5e1" opacity="0.22"/>
+                </svg>`,
+                nice: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+                    <defs>
+                        <linearGradient id="medSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+                        <linearGradient id="medSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+                    </defs>
+                    <rect width="800" height="260" fill="url(#medSky)"/>
+                    <path d="M0,220 Q150,150 320,195 T650,175 L800,190 L800,260 L0,260 Z" fill="#d97706" opacity="0.55"/>
+                    <path d="M0,260 L800,260 L800,520 L0,520 Z" fill="url(#medSea)"/>
+                    <path d="M520,255 Q460,360 620,520 L800,520 L800,255 Z" fill="#fef3c7"/>
+                    <g fill="#ffffff" stroke="#dc2626" stroke-width="3">
+                        <rect x="120" y="225" width="45" height="28"/><rect x="175" y="220" width="55" height="33"/>
+                        <rect x="245" y="228" width="50" height="25"/><rect x="310" y="222" width="60" height="31"/>
+                    </g>
+                    <rect y="500" width="800" height="100" fill="#e2e8f0"/>
+                    <line x1="0" y1="500" x2="800" y2="500" stroke="#64748b" stroke-width="6"/>
+                    <g stroke="#78350f" stroke-width="10" fill="none"><path d="M660,510 Q645,330 670,170"/></g>
+                    <g fill="#15803d">
+                        <path d="M670,170 Q600,140 570,190 Q620,175 670,170 Z"/>
+                        <path d="M670,170 Q740,130 770,185 Q720,170 670,170 Z"/>
+                        <path d="M670,170 Q620,100 580,125 Q630,135 670,170 Z"/>
+                        <path d="M670,170 Q720,95 760,120 Q710,130 670,170 Z"/>
+                    </g>
+                </svg>`,
+                holland: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+                    <rect width="800" height="360" fill="#93c5fd"/>
+                    <g fill="#f8fafc" opacity="0.9">
+                        <circle cx="180" cy="130" r="65"/><circle cx="240" cy="120" r="80"/><circle cx="310" cy="140" r="60"/>
+                        <circle cx="520" cy="100" r="70"/><circle cx="590" cy="115" r="55"/>
+                    </g>
+                    <polygon points="0,360 800,360 800,600 0,600" fill="#3b82f6"/>
+                    <polygon points="320,350 800,350 800,600 450,600" fill="#4d7c0f"/>
+                    <polygon points="530,360 555,210 595,210 620,360" fill="#78350f"/>
+                    <polygon points="550,210 575,175 600,210" fill="#451a03"/>
+                    <g stroke="#fef3c7" stroke-width="6">
+                        <line x1="485" y1="115" x2="665" y2="295"/><line x1="665" y1="115" x2="485" y2="295"/>
+                    </g>
+                    <polygon points="150,410 180,320 195,410" fill="#ffffff"/>
+                    <path d="M125,412 L215,412 L200,430 L140,430 Z" fill="#451a03"/>
+                </svg>`,
+                alps: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+                    <rect width="800" height="600" fill="#bae6fd"/>
+                    <polygon points="120,360 320,120 510,360" fill="#e2e8f0"/>
+                    <polygon points="350,360 540,95 760,360" fill="#f8fafc"/>
+                    <polygon points="540,95 470,210 520,230 560,190 610,235 640,200" fill="#94a3b8"/>
+                    <polygon points="0,300 280,220 460,380 0,460" fill="#3f6212"/>
+                    <polygon points="800,280 500,230 340,390 800,470" fill="#365314"/>
+                    <polygon points="0,440 800,440 800,600 0,600" fill="#d97706" opacity="0.45"/>
+                    <g fill="#fef3c7" stroke="#92400e" stroke-width="2">
+                        <rect x="360" y="370" width="24" height="18"/><rect x="395" y="375" width="28" height="16"/><rect x="435" y="368" width="22" height="20"/>
+                    </g>
+                </svg>`
+            };
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[type]);
+        }
+
+        const paintingsData = [
+            {
+                title: "霧氣下的國會大廈 (1903)",
+                artist: "莫內 Claude Monet",
+                museumUrl: "https://www.metmuseum.org/art/collection/search/437128",
+                img: createArtSvgDataUri('london'),
+                hotspots: [
+                    { x: 28, y: 35, title: "天氣線索：濃厚霧氣", desc: "畫面呈現迷濛水氣與霧景，反映西歐受北大西洋暖流與盛行西風吹拂，全年濕潤多雲霧的氣候特徵（同時也受工業革命燃煤煙霧影響）。" },
+                    { x: 72, y: 40, title: "建築線索：哥德式塔樓", desc: "高聳尖塔為英國倫敦西敏宮（國會大廈），展現西歐歷史悠久的政治與文化中心地景。" },
+                    { x: 45, y: 78, title: "水文與地形：寬闊河道", desc: "前景為平緩的泰晤士河河面與小船，反映倫敦盆地低平地形與利於航運的河口港條件。" }
+                ],
+                ansClimate: "oceanic",
+                ansTerrain: "estuary",
+                ansLocation: "uk",
+                explanation: "答對了！倫敦位於溫帶海洋性氣候區，終年受西風與暖流影響多雲霧，泰晤士河低平河口利於航運與都市發展。"
+            },
+            {
+                title: "尼斯的天使灣 (1928)",
+                artist: "杜菲 Raoul Dufy",
+                museumUrl: "https://www.ss.net.tw/page.asp?id=Dufy037",
+                img: createArtSvgDataUri('nice'),
+                hotspots: [
+                    { x: 83, y: 32, title: "植被線索：棕櫚樹", desc: "海濱步道種植耐旱、喜陽的棕櫚樹，顯示此地冬季溫暖、夏季晴朗炎熱，具有副熱帶至地中海型氣候色彩。" },
+                    { x: 45, y: 60, title: "海岸線索：弧形海灣", desc: "湛藍海水與弧形海灣為法國南部著名的「蔚藍海岸」(Côte d'Azur)，吸引大量避寒度假人潮。" },
+                    { x: 30, y: 35, title: "地形線索：背山面海", desc: "聚落緊依後方丘陵山脈而建，是南歐阿爾卑斯山脈延伸至地中海沿岸的典型山海交錯地形。" }
+                ],
+                ansClimate: "mediterranean",
+                ansTerrain: "coast_bay",
+                ansLocation: "france_south",
+                explanation: "完全正確！法國尼斯位於地中海沿岸，屬溫帶地中海型氣候（夏乾冬雨、陽光充足），背山面海的優美海灣使其成為世界級度假勝地。"
+            },
+            {
+                title: "荷蘭的風車 (1670)",
+                artist: "雷斯達爾 Jacob Van Ruisdael",
+                museumUrl: "https://www.rijksmuseum.nl/en/collection/SK-C-211",
+                img: createArtSvgDataUri('holland'),
+                hotspots: [
+                    { x: 72, y: 38, title: "人文地景：大型風車", desc: "荷蘭地處西風帶，風力資源穩定，傳統上利用風車抽水排乾低地積水（與海爭地形成圩田）或磨穀。" },
+                    { x: 32, y: 22, title: "天氣線索：厚實積雲", desc: "天空布滿層積雲，顯示西歐沿海受海洋氣團影響，天氣多變且濕潤。" },
+                    { x: 22, y: 68, title: "地形線索：低平河道", desc: "地勢極為低平，萊茵河下游三角洲河道寬廣，自17世紀起便具備發達的內河與海上帆船貿易。" }
+                ],
+                ansClimate: "oceanic",
+                ansTerrain: "polder",
+                ansLocation: "netherlands",
+                explanation: "太棒了！荷蘭位於萊茵河三角洲低地，屬溫帶海洋性氣候，利用盛行西風驅動風車排水造陸（圩田），發展集約酪農業與海上貿易。"
+            },
+            {
+                title: "那維亞山谷 (1884)",
+                artist: "莫內 Claude Monet",
+                museumUrl: "https://www.metmuseum.org/art/collection/search/437118",
+                img: createArtSvgDataUri('alps'),
+                hotspots: [
+                    { x: 67, y: 24, title: "地形線索：白雪覆蓋的尖峰", desc: "遠處高聳山峰終年積雪，為新生代阿爾卑斯造山運動形成的高大山脈，海拔高度造成明顯的垂直氣候變化。" },
+                    { x: 50, y: 62, title: "聚落線索：山谷村落", desc: "山麓與谷地分布小型聚落，展現山區居民順應地形、利用河谷水源與避風坡地發展農牧的特色。" }
+                ],
+                ansClimate: "highland",
+                ansTerrain: "alpine",
+                ansLocation: "alps",
+                explanation: "精準判斷！畫作描繪義法邊境的阿爾卑斯山脈南麓，受海拔高度影響呈現高地氣候，山頂終年積雪，谷地則有聚落與農業分布。"
+            }
+        ];
+
+        let currentPaintingIdx = 0;
+
+        function selectPainting(idx) {
+            currentPaintingIdx = idx;
+            const data = paintingsData[idx];
+
+            document.querySelectorAll('.painting-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = "painting-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "painting-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            document.getElementById('painting-img').src = data.img;
+            document.getElementById('painting-title').textContent = data.title;
+            document.getElementById('painting-artist').textContent = "作者：" + data.artist;
+            document.getElementById('painting-museum-link').href = data.museumUrl;
+
+            document.getElementById('clue-title').textContent = "請點擊畫作上的黃色偵探熱點";
+            document.getElementById('clue-desc').textContent = "觀察畫作中的天氣狀態、地表起伏、植被景觀與建築特色，完成右側地理推論！";
+            document.getElementById('quiz-climate').value = "";
+            document.getElementById('quiz-terrain').value = "";
+            document.getElementById('quiz-location').value = "";
+            document.getElementById('painting-feedback').classList.add('hidden');
+
+            const container = document.getElementById('hotspot-container');
+            container.innerHTML = '';
+            data.hotspots.forEach((spot) => {
+                const btn = document.createElement('button');
+                btn.style.left = spot.x + '%';
+                btn.style.top = spot.y + '%';
+                btn.className = 'hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-lg border-2 border-white transition transform hover:scale-110 z-10';
+                btn.innerHTML = '!';
+                btn.onclick = () => {
+                    document.getElementById('clue-title').textContent = spot.title;
+                    document.getElementById('clue-desc').textContent = spot.desc;
+                    showToast('已解鎖環境線索：' + spot.title, 'info');
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function checkPaintingAnswer() {
+            const data = paintingsData[currentPaintingIdx];
+            const c = document.getElementById('quiz-climate').value;
+            const t = document.getElementById('quiz-terrain').value;
+            const l = document.getElementById('quiz-location').value;
+            const fb = document.getElementById('painting-feedback');
+
+            if (!c || !t || !l) {
+                showToast('請先完成所有三個推論選項再提交！', 'error');
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            if (c === data.ansClimate && t === data.ansTerrain && l === data.ansLocation) {
+                fb.className = 'mt-3 p-3.5 rounded-xl text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ${data.explanation}`;
+                markTaskDone('t1');
+                showToast('推論完全正確！太厲害了！', 'success');
+            } else {
+                fb.className = 'mt-3 p-3.5 rounded-xl text-xs leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> 推論還差一點點喔！建議再點擊畫作上的「黃色熱點」檢視天氣與地形提示，重新調整選項。`;
+                showToast('部分推論有誤，請再觀察畫作線索！', 'error');
+            }
+        }
+
+        // --- 4. 模組二：歷史事件排序資料與互動 ---
+        function createHistorySvgDataUri(type) {
+            const svgs = {
+                discovery: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                    <rect width="400" height="170" fill="#bae6fd"/><rect y="170" width="400" height="130" fill="#0284c7"/>
+                    <polygon points="0,190 140,165 220,300 0,300" fill="#65a30d"/>
+                    <path d="M230,175 L340,175 L320,205 L250,205 Z" fill="#78350f"/>
+                    <polygon points="285,85 285,170 330,165" fill="#ffffff"/><polygon points="278,100 278,170 240,165" fill="#f8fafc"/>
+                    <circle cx="95" cy="195" r="12" fill="#fde68a"/><rect x="85" y="207" width="20" height="35" fill="#1e293b"/>
+                    <circle cx="145" cy="205" r="11" fill="#d97706"/><rect x="136" y="216" width="18" height="32" fill="#b45309"/>
+                </svg>`,
+                industrial: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                    <rect width="400" height="300" fill="#0f172a"/>
+                    <circle cx="210" cy="170" r="85" fill="#f97316" opacity="0.55"/>
+                    <circle cx="210" cy="185" r="45" fill="#fef08a" opacity="0.85"/>
+                    <polygon points="0,300 0,140 130,220 130,300" fill="#1e293b"/>
+                    <rect x="170" y="130" width="22" height="120" fill="#334155"/><rect x="235" y="150" width="28" height="100" fill="#334155"/>
+                    <circle cx="350" cy="45" r="14" fill="#fef9c3"/>
+                </svg>`,
+                train: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                    <rect width="400" height="300" fill="#e2e8f0"/>
+                    <polygon points="40,20 200,90 360,20 360,40 200,110 40,40" fill="#475569"/>
+                    <g fill="#f8fafc" opacity="0.85">
+                        <circle cx="150" cy="110" r="45"/><circle cx="200" cy="100" r="55"/><circle cx="250" cy="115" r="40"/>
+                    </g>
+                    <line x1="80" y1="280" x2="180" y2="170" stroke="#64748b" stroke-width="4"/>
+                    <line x1="320" y1="280" x2="220" y2="170" stroke="#64748b" stroke-width="4"/>
+                    <rect x="210" y="160" width="75" height="65" rx="6" fill="#1e293b"/>
+                    <rect x="235" y="125" width="16" height="35" fill="#0f172a"/>
+                    <circle cx="248" cy="205" r="10" fill="#ef4444"/>
+                </svg>`,
+                colonial: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                    <rect width="400" height="180" fill="#fde68a"/><rect y="180" width="400" height="120" fill="#a16207"/>
+                    <polygon points="240,180 330,115 400,180" fill="#854d0e"/>
+                    <g fill="#dc2626"><rect x="90" y="165" width="18" height="40"/><rect x="125" y="165" width="18" height="40"/><rect x="160" y="165" width="18" height="40"/></g>
+                    <g fill="#1e293b"><rect x="92" y="150" width="14" height="15"/><rect x="127" y="150" width="14" height="15"/><rect x="162" y="150" width="14" height="15"/></g>
+                    <line x1="178" y1="175" x2="225" y2="175" stroke="#475569" stroke-width="4"/>
+                    <circle cx="235" cy="175" r="12" fill="#ffffff" opacity="0.85"/>
+                </svg>`,
+                democracy: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                    <rect width="400" height="300" fill="#475569"/>
+                    <circle cx="205" cy="120" r="95" fill="#cbd5e1" opacity="0.35"/>
+                    <rect x="195" y="45" width="22" height="36" fill="#2563eb"/>
+                    <rect x="217" y="45" width="22" height="36" fill="#ffffff"/>
+                    <rect x="239" y="45" width="22" height="36" fill="#dc2626"/>
+                    <line x1="195" y1="45" x2="195" y2="140" stroke="#fef3c7" stroke-width="4"/>
+                    <polygon points="175,140 215,140 225,235 165,235" fill="#facc15"/>
+                    <polygon points="80,255 320,255 350,300 50,300" fill="#1e293b"/>
+                </svg>`,
+                worldwar: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                    <rect width="400" height="300" fill="#18181b"/>
+                    <rect x="20" y="30" width="140" height="240" fill="#3f3f46"/>
+                    <rect x="240" y="50" width="140" height="220" fill="#27272a"/>
+                    <polygon points="160,150 240,130 240,170" fill="#f4f4f5" opacity="0.6"/>
+                    <g fill="#71717a"><rect x="260" y="145" width="24" height="65"/><rect x="300" y="150" width="24" height="60"/></g>
+                    <rect y="250" width="400" height="50" fill="#52525b"/>
+                </svg>`
+            };
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[type]);
+        }
+
+        const historyEvents = [
+            {
+                id: "h1",
+                title: "《第一個感恩節》",
+                year: "描繪 1621 年事件",
+                img: createHistorySvgDataUri('discovery'),
+                museumUrl: "https://www.loc.gov/pictures/item/2001699850/",
+                hint: "歐洲清教徒橫渡大西洋抵達北美新大陸，與原住民互動。",
+                correctTag: "discovery"
+            },
+            {
+                id: "h2",
+                title: "《夜晚的煤溪峽谷》",
+                year: "1801 年",
+                img: createHistorySvgDataUri('industrial'),
+                museumUrl: "https://collection.sciencemuseumgroup.org.uk/objects/co65204/coalbrookdale-by-night-by-philippe-jacques-de-loutherbourg",
+                hint: "英國煉鐵高爐夜間火光沖天，象徵煤鐵採礦與重工業興起。",
+                correctTag: "industrial"
+            },
+            {
+                id: "h3",
+                title: "《英軍對阿散蒂人的勝利》",
+                year: "1824 年",
+                img: createHistorySvgDataUri('colonial'),
+                museumUrl: "https://collection.nam.ac.uk/detail.php?acc=1971-02-33-1-1",
+                hint: "工業化後的英國為奪取西非黃金海岸資源，與當地王國爆發武裝衝突。",
+                correctTag: "colonial"
+            },
+            {
+                id: "h4",
+                title: "《自由引導人民》",
+                year: "1830 年",
+                img: createHistorySvgDataUri('democracy'),
+                museumUrl: "https://collections.louvre.fr/en/ark:/53355/cl010065872",
+                hint: "法國大革命與七月革命浪潮，自由與民主思潮席捲歐洲各國。",
+                correctTag: "democracy"
+            },
+            {
+                id: "h5",
+                title: "《聖拉查爾車站》",
+                year: "1877 年",
+                img: createHistorySvgDataUri('train'),
+                museumUrl: "https://artsandculture.google.com/asset/the-saint-lazare-station/wAHOCsl09dhUPw?hl=zh-TW",
+                hint: "莫內描繪巴黎火車站蒸汽機車噴發白煙，象徵交通動力升級與工業革命深化。",
+                correctTag: "industrial"
+            },
+            {
+                id: "h6",
+                title: "《巷戰》",
+                year: "1927 年",
+                img: createHistorySvgDataUri('worldwar'),
+                museumUrl: "https://art-for-a-change.com/blog/2013/06/echoes-of-weimar.html",
+                hint: "奧托·迪克斯描繪一次大戰後德國街頭武裝衝突，反映資源爭奪引發戰爭與戰後動盪。",
+                correctTag: "worldwar"
+            }
+        ];
+
+        function initHistoryCards() {
+            const container = document.getElementById('history-cards-container');
+            container.innerHTML = historyEvents.map((ev, index) => `
+                <div class="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[4/3] bg-slate-800 relative overflow-hidden">
+                            <img src="${ev.img}" alt="${ev.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded">${ev.year}</span>
+                            <a href="${ev.museumUrl}" target="_blank" rel="noopener noreferrer" title="查看博物館原畫" class="absolute bottom-2 right-2 bg-white/90 hover:bg-white text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded shadow">
+                                <i class="fa-solid fa-up-right-from-square"></i> 原畫
+                            </a>
+                        </div>
+                        <div class="p-3">
+                            <h4 class="font-bold text-slate-800 text-xs">${ev.title}</h4>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">${ev.hint}</p>
+                        </div>
+                    </div>
+                    <div class="p-3 pt-0">
+                        <select id="hist-sel-${index}" class="w-full rounded-lg border-slate-300 bg-white text-xs py-1.5 px-2 border font-semibold text-slate-700">
+                            <option value="">-- 選擇對應事件 --</option>
+                            <option value="discovery">(1) 地理大發現與新航路</option>
+                            <option value="industrial">(2) 工業革命與動力升級</option>
+                            <option value="colonial">(3) 海外殖民與資源爭奪</option>
+                            <option value="democracy">(4) 民主思潮興起</option>
+                            <option value="worldwar">(5) 世界大戰爆發</option>
+                        </select>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkHistoryOrder() {
+            let correctCount = 0;
+            historyEvents.forEach((ev, index) => {
+                const sel = document.getElementById('hist-sel-' + index);
+                if (sel && sel.value === ev.correctTag) {
+                    correctCount++;
+                    sel.classList.remove('border-rose-400', 'bg-rose-50');
+                    sel.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else if (sel) {
+                    sel.classList.remove('border-emerald-500', 'bg-emerald-50');
+                    sel.classList.add('border-rose-400', 'bg-rose-50');
+                }
+            });
+
+            if (correctCount === historyEvents.length) {
+                markTaskDone('t2');
+                showToast('全部 6 幅畫作事件皆配對正確！你已掌握歐洲擴張的歷史脈絡！', 'success');
+            } else {
+                showToast(`目前答對 ${correctCount} / ${historyEvents.length} 題，紅色框線卡片請再檢視年代與提示！`, 'error');
+            }
+        }
+
+        // --- 5. 模組二：葡萄酒世紀切換 ---
+        const wineData = {
+            16: {
+                badge: "16 世紀 (1524–1530)",
+                title: "南歐伊比利半島 → 中南美洲（墨西哥、秘魯、智利）",
+                desc: "西班牙與葡萄牙征服者及天主教傳教士抵達美洲後，為舉行彌撒聖餐禮，將歐亞種釀酒葡萄引入墨西哥（1524）與秘魯（1527），隨後向南擴散至氣候相似的智利中央谷地，奠定南美葡萄酒產業基礎。",
+                origin: "南歐（西、葡）",
+                dest: "中南美洲"
+            },
+            17: {
+                badge: "17 世紀 (1619–1654)",
+                title: "西歐殖民航線 → 北美東岸與南非好望角",
+                desc: "荷蘭東印度公司為提供往返亞洲船隊補給與預防壞血病，1654年於南非開普敦（好望角）種植葡萄；同時英國殖民者也將葡萄引入北美維吉尼亞等地。",
+                origin: "西歐（荷、英）",
+                dest: "南非、北美"
+            },
+            18: {
+                badge: "18 世紀 (1788 年起)",
+                title: "英國海外擴張 → 澳洲雪梨與南澳產區",
+                desc: "1788年英國第一艦隊抵達澳洲建立殖民地時，隨船攜帶了來自南非好望角的葡萄藤枝，隨後在氣候溫和的南澳與新南威爾斯州成功培育出知名酒莊。",
+                origin: "西歐（英國）",
+                dest: "大洋洲（澳洲）"
+            },
+            19: {
+                badge: "19 世紀 (1819 年起)",
+                title: "歐洲移民潮 → 紐西蘭與美國加州",
+                desc: "隨著19世紀歐洲移民潮與淘金熱，英國與歐陸移民將釀酒技術帶入紐西蘭（1819）與美國加州納帕谷，結合現代化技術打造出極具競爭力的「新世界葡萄酒」。",
+                origin: "西歐與南歐移民",
+                dest: "紐西蘭、美國加州"
+            }
+        };
+
+        function setWineCentury(century) {
+            document.querySelectorAll('.wine-btn').forEach(btn => {
+                btn.className = "wine-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            });
+            document.getElementById('wine-btn-' + century).className = "wine-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white shadow-sm transition";
+
+            const d = wineData[century];
+            document.getElementById('wine-century-badge').textContent = d.badge;
+            document.getElementById('wine-route-title').textContent = d.title;
+            document.getElementById('wine-route-desc').textContent = d.desc;
+            document.getElementById('wine-origin').textContent = d.origin;
+            document.getElementById('wine-dest').textContent = d.dest;
+        }
+
+        function checkWineLabel(selectEl, correctAns) {
+            if (!selectEl.value) return;
+            if (selectEl.value === correctAns) {
+                markTaskDone('t3');
+                showToast('答對了！成功從酒標圖騰推論出新世界產國！', 'success');
+            } else {
+                showToast('再仔細看看酒標上的動物與英文提示喔！', 'error');
+            }
+        }
+
+        function initWineLabels() {
+            const labelASvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 200">
+                <rect x="6" y="6" width="128" height="188" rx="6" fill="#faf8f5" stroke="#d6d3d1" stroke-width="2"/>
+                <g fill="#78716c" transform="translate(46, 20)">
+                    <path d="M18,6 L22,2 L24,10 L22,24 L38,26 L42,46 L38,46 L36,34 L20,34 L18,46 L14,46 L16,28 L15,12 L10,12 L12,7 Z"/>
+                </g>
+                <text x="70" y="88" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#292524" text-anchor="middle" letter-spacing="2">VICUÑA</text>
+                <text x="70" y="102" font-family="sans-serif" font-size="6.5" fill="#78716c" text-anchor="middle" letter-spacing="1.5">ANDES RESERVE</text>
+                <text x="70" y="116" font-family="sans-serif" font-size="9" font-weight="bold" fill="#44403c" text-anchor="middle">2013</text>
+                <rect x="22" y="124" width="96" height="54" fill="#a84336"/>
+                <text x="70" y="143" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#fef2f2" text-anchor="middle" letter-spacing="0.8">CABERNET</text>
+                <text x="70" y="154" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#fef2f2" text-anchor="middle" letter-spacing="0.8">SAUVIGNON</text>
+                <text x="70" y="167" font-family="sans-serif" font-size="7" fill="#fed7aa" text-anchor="middle" letter-spacing="1">MERLOT</text>
+            </svg>`;
+
+            const labelBSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 200">
+                <rect x="6" y="6" width="128" height="188" rx="6" fill="#1c1917"/>
+                <rect x="6" y="24" width="128" height="44" fill="#facc15"/>
+                <text x="70" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1c1917" text-anchor="middle">[ yellow tail ]</text>
+                <text x="70" y="60" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#422006" text-anchor="middle" letter-spacing="2">SHIRAZ</text>
+                <g transform="translate(22, 82)">
+                    <path d="M12,62 Q35,55 48,42 L68,26 L78,20 L84,25 L76,32 L72,44 L78,56 L72,58 L64,46 L52,52 L56,74 L48,76 L44,56 Q28,66 10,66 Z" fill="#ea580c" stroke="#facc15" stroke-width="2"/>
+                    <circle cx="55" cy="40" r="2.5" fill="#fef08a"/>
+                    <circle cx="63" cy="35" r="2" fill="#fef08a"/>
+                    <circle cx="46" cy="46" r="2.5" fill="#fef08a"/>
+                </g>
+                <text x="70" y="176" font-family="sans-serif" font-size="6.5" fill="#a8a29e" text-anchor="middle" letter-spacing="1">CASELLA FAMILY</text>
+            </svg>`;
+
+            document.getElementById('wine-label-a-img').src = 'data:image/svg+xml;utf8,' + encodeURIComponent(labelASvg);
+            document.getElementById('wine-label-b-img').src = 'data:image/svg+xml;utf8,' + encodeURIComponent(labelBSvg);
+        }
+
+        // --- 6. 模組三：福斯汽車工廠數據篩選 ---
+        const vwPlants = [
+            { region: "west", regionLabel: "西歐老牌國", country: "英國", plant: "CREWE", workers: "4,398", product: "Bentley 頂級豪華手工車款" },
+            { region: "west", regionLabel: "西歐老牌國", country: "義大利", plant: "BORGO PANIGALE", workers: "1,787", product: "Ducati 高性能重型機車研發與製造" },
+            { region: "west", regionLabel: "西歐老牌國", country: "義大利", plant: "SANT' AGATA", workers: "1,276", product: "Lamborghini 頂級超級跑車" },
+            { region: "east", regionLabel: "東歐東擴國", country: "斯洛伐克", plant: "BRATISLAVA", workers: "11,453", product: "大型SUV與多品牌車體大規模組裝" },
+            { region: "east", regionLabel: "東歐東擴國", country: "捷克", plant: "MLADÁ BOLESLAV", workers: "26,992", product: "Škoda 主力平價車款與變速箱大廠" },
+            { region: "east", regionLabel: "東歐東擴國", country: "匈牙利", plant: "GYÖR", workers: "12,856", product: "全球最大引擎製造基地之一、Audi組裝" },
+            { region: "east", regionLabel: "東歐東擴國", country: "波蘭", plant: "POZNAŃ / WRZEŚNIA", workers: "9,557", product: "福斯商用車 (Crafter/Caddy) 生產基地" }
+        ];
+
+        function filterVW(region) {
+            document.querySelectorAll('.vw-filter-btn').forEach(btn => {
+                btn.className = "vw-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            });
+            document.getElementById('vw-btn-' + region).className = "vw-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white transition";
+
+            const filtered = region === 'all' ? vwPlants : vwPlants.filter(p => p.region === region);
+            const tbody = document.getElementById('vw-table-body');
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold ${p.region === 'west' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-emerald-700'}">
+                            ${p.regionLabel}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-slate-800">${p.country}</td>
+                    <td class="py-3 px-4 text-slate-600 text-xs font-mono">${p.plant}</td>
+                    <td class="py-3 px-4 font-bold ${p.region === 'east' ? 'text-emerald-700' : 'text-slate-700'}">${p.workers} 人</td>
+                    <td class="py-3 px-4 text-slate-600 text-xs">${p.product}</td>
+                </tr>
+            `).join('');
+        }
+
+        // --- 6-1. 模組三互動挑戰 3-1：歐洲統合里程碑測驗 ---
+        function checkEuStagesQuiz() {
+            const q1 = document.getElementById('eu-stage-q1').value;
+            const q2 = document.getElementById('eu-stage-q2').value;
+            const q3 = document.getElementById('eu-stage-q3').value;
+            const fb = document.getElementById('eu-stage-feedback');
+
+            if (!q1 || !q2 || !q3) {
+                showToast('請先完成三道統合階段配對題再提交！', 'error');
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            if (q1 === 's2' && q2 === 's3' && q3 === 's1') {
+                fb.className = 'text-xs p-3 rounded-xl flex-1 leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>完全正確！</strong>歐洲統合是從「煤鋼資源共管（防止戰爭）」起步，進而透過「申根公約（人員自由移動）」與「歐元（單一貨幣）」，一步步深化區域經濟合作！`;
+                markTaskDone('t4');
+                showToast('統合階段配對全部正確！', 'success');
+            } else {
+                fb.className = 'text-xs p-3 rounded-xl flex-1 leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> 配對還有小誤差喔！提示：護照免檢＝申根公約（STAGE 2）、無匯率波動＝歐元誕生（STAGE 3）、煤鐵原料＝煤鋼共同體（STAGE 1）。`;
+                showToast('部分配對有誤，請再對照上方四階段卡片！', 'error');
+            }
+        }
+
+        // --- 6-2. 模組三互動挑戰 3-2：福斯汽車設廠區位決策模擬 ---
+        function checkVwSimQuiz() {
+            const q1 = document.getElementById('vw-sim-q1').value;
+            const q2 = document.getElementById('vw-sim-q2').value;
+            const fb = document.getElementById('vw-sim-feedback');
+
+            if (!q1 || !q2) {
+                showToast('請先為兩項擴廠專案選擇設廠國家！', 'error');
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            if (q1 === 'italy_uk' && q2 === 'czech_hun') {
+                fb.className = 'text-xs p-3 rounded-xl flex-1 leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>絕佳的區位決策！</strong>這正是歐盟東擴帶來的「核心－邊陲空間分工」：西歐保留高附加價值的研發與頂級品牌，東歐則憑藉「歐盟單一市場零關稅＋較低工資成本」吸引大型組裝廠進駐！`;
+                markTaskDone('t4');
+                showToast('區位決策完全正確！', 'success');
+            } else {
+                fb.className = 'text-xs p-3 rounded-xl flex-1 leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> 再評估一下區位條件喔！大規模組裝需要「低廉勞工＋歐盟零關稅」，而頂級跑車研發需要「西歐傳統汽車工藝重鎮」。`;
+                showToast('區位選擇還差一點點，請再調整！', 'error');
+            }
+        }
+
+        // --- 7. 模組四：2015 難民危機數據儀表板 ---
+        const refugeeStats = [
+            { country: "德國 (Germany)", actual: 441800, quota: 256197, note: "經濟實力最強、吸納最多難民，國內反移民勢力隨之崛起" },
+            { country: "匈牙利 (Hungary)", actual: 174425, quota: 17949, note: "位於西巴爾幹路徑入口，實際湧入人數達配額近 10 倍，促使其興建邊境圍籬" },
+            { country: "瑞典 (Sweden)", actual: 156120, quota: 35408, note: "人均收容比例極高，社會福利系統面臨沉重壓力" },
+            { country: "奧地利 (Austria)", actual: 85500, quota: 28317, note: "通往德國的重要轉運節點，承受超額收容負擔" },
+            { country: "義大利 (Italy)", actual: 82790, quota: 160271, note: "地中海路徑登陸前線，多數難民登陸後繼續北上前往德瑞" },
+            { country: "法國 (France)", actual: 70565, quota: 195204, note: "依GDP與人口應分擔第二多，但實際申請數低於配額" },
+            { country: "英國 (UK)", actual: 39715, quota: 215985, note: "島國地理屏障且未加入申根區，難民議題成為2016脫歐公投主因之一" },
+            { country: "波蘭 (Poland)", actual: 10255, quota: 69090, note: "東歐國家普遍抗拒歐盟強制難民分配計畫，引發東西歐政治裂痕" }
+        ];
+
+        function renderRefugeeChart(sortBy) {
+            document.querySelectorAll('.ref-btn').forEach(btn => {
+                btn.className = "ref-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            });
+            document.getElementById('ref-btn-' + sortBy).className = "ref-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition";
+
+            const sorted = [...refugeeStats].sort((a, b) => {
+                if (sortBy === 'actual') return b.actual - a.actual;
+                if (sortBy === 'quota') return b.quota - a.quota;
+                if (sortBy === 'overload') return (b.actual / b.quota) - (a.actual / a.quota);
+            });
+
+            const maxVal = 450000;
+            const container = document.getElementById('refugee-bars-container');
+            container.innerHTML = sorted.map(item => {
+                const actualPct = Math.min(100, (item.actual / maxVal) * 100).toFixed(1);
+                const quotaPct = Math.min(100, (item.quota / maxVal) * 100).toFixed(1);
+                const ratio = (item.actual / item.quota).toFixed(1);
+                const isOverloaded = item.actual > item.quota;
+
+                return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-orange-300 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-sm text-slate-800">${item.country}</span>
+                                ${isOverloaded 
+                                    ? `<span class="px-2 py-0.5 bg-rose-100 text-rose-700 text-[11px] font-bold rounded-full">超額 ${ratio} 倍</span>` 
+                                    : `<span class="px-2 py-0.5 bg-slate-200 text-slate-600 text-[11px] font-semibold rounded-full">低於配額 (${ratio}倍)</span>`}
+                            </div>
+                            <span class="text-xs text-slate-500">${item.note}</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-16 text-slate-600 font-medium shrink-0">實際湧入</span>
+                                <div class="flex-1 bg-slate-200 rounded-full h-3 overflow-hidden">
+                                    <div class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: ${actualPct}%"></div>
+                                </div>
+                                <span class="w-16 text-right font-bold text-rose-700">${item.actual.toLocaleString()}</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-16 text-slate-500 shrink-0">應分配數</span>
+                                <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-slate-400 h-full rounded-full transition-all duration-500" style="width: ${quotaPct}%"></div>
+                                </div>
+                                <span class="w-16 text-right text-slate-600">${item.quota.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 7-1. 模組四互動挑戰 4-1：難民危機應變檢核 ---
+        function checkRefugeeCrisisQuiz() {
+            const q1 = document.getElementById('crisis-q1').value;
+            const q2 = document.getElementById('crisis-q2').value;
+            const fb = document.getElementById('crisis-feedback');
+
+            if (!q1 || !q2) {
+                showToast('請先完成兩道危機決策題再提交！', 'error');
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            if (q1 === 'route' && q2 === 'sovereignty') {
+                fb.className = 'text-xs p-3 rounded-xl flex-1 leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>分析精準！</strong>匈牙利位處「西巴爾幹路徑」進入申根區的第一線，承受遠超其國力配額的難民潮；而東歐各國拒絕配合強制分配，正凸顯出「超國家共同政策」與「個別國家主權及利益」衝突時，歐盟統合面臨的嚴峻考驗！`;
+                markTaskDone('t5');
+                showToast('危機分析完全正確！', 'success');
+            } else {
+                fb.className = 'text-xs p-3 rounded-xl flex-1 leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> 部分推論有誤喔！請思考：匈牙利位於巴爾幹半島北端（陸路路徑要衝），且各國拒收難民主要是為了維護自身社會穩定與國家主權。`;
+                showToast('推論還差一點點，請再調整選項！', 'error');
+            }
+        }
+
+        // --- 7-2. 模組四互動挑戰 4-2：哥本哈根標準入會審查官 ---
+        const candidatesData = [
+            {
+                name: "土耳其 (Turkey)",
+                status: "1999年成為候選國（談判凍結中）",
+                dossier: "橫跨歐亞兩洲、人口超過 8,500 萬的大國。近年因總統集權修憲引發民主倒退疑慮、庫德族少數族群人權爭議，加上與歐盟成員國賽普勒斯的領土與主權爭端，且高通膨使其經濟波動劇烈。",
+                hint: "審查提示：請留意該國在「民主與少數族群保障」以及「物價與市場穩定度」上的問題。",
+                missing: ["political", "economic"],
+                explanation: "審查解析：土耳其主要卡關在【政治標準】（庫德族人權、新聞自由與民主集權爭議，且人口龐大若入盟將大幅稀釋德法在歐洲議會的席次）與【經濟標準】（高通膨與貨幣貶值）。"
+            },
+            {
+                name: "塞爾維亞 (Serbia)",
+                status: "2012年成為候選國（談判進行中）",
+                dossier: "位於巴爾幹半島內陸，歷史上曾爆發南斯拉夫內戰。目前最大的入盟障礙在於與「科索沃」的主權與少數族群關係尚未正常化，且在外交與法治改革上仍與歐盟共同政策存在落差。",
+                hint: "審查提示：巴爾幹歷史恩怨導致的「族群與領土爭議」及「法規接軌」是最大難題。",
+                missing: ["political", "legal"],
+                explanation: "審查解析：塞爾維亞卡關在【政治標準】（與科索沃的關係正常化及少數族群保護）與【法律標準】（外交與司法法規尚未完全與歐盟共同政策接軌）。"
+            },
+            {
+                name: "阿爾巴尼亞 (Albania)",
+                status: "2014年成為候選國（談判進行中）",
+                dossier: "位於巴爾幹半島西南部、瀕臨亞得里亞海。該國是歐洲人均 GDP 較低的國家之一，長期面臨組織犯罪、貪腐問題，且司法體系改革與環保、行政法規仍需大幅強化才能達到歐盟標準。",
+                hint: "審查提示：請注意該國「人均所得較低」以及「司法打擊貪腐與法規落實」的挑戰。",
+                missing: ["economic", "legal"],
+                explanation: "審查解析：阿爾巴尼亞主要欠缺【經濟標準】（產業基礎薄弱、人均所得偏低，短期難以承受單一市場競爭）與【法律標準】（司法獨立性與打擊貪腐法規仍待落實）。"
+            },
+            {
+                name: "蒙特內哥羅 (Montenegro)",
+                status: "2010年成為候選國（進度最超前）",
+                dossier: "巴爾幹半島亞得里亞海沿岸小國，已單方面使用歐元作為流通貨幣，對外政策也高度配合歐盟。然而國內仍面臨公共債務偏高（大型基礎建設外債負擔）以及司法獨立、打擊貪腐法規尚未完全到位等課題。",
+                hint: "審查提示：該國政治立場最親歐，但「國家債務與市場規模」及「司法法規改革」仍須補強。",
+                missing: ["economic", "legal"],
+                explanation: "審查解析：蒙特內哥羅雖在【政治標準】表現較佳，但仍需克服【經濟標準】（高外債風險與微型經濟體韌性不足）與【法律標準】（環保與司法改革法規尚待全面落實）。"
+            }
+        ];
+
+        let currentCandIdx = 0;
+
+        function selectCandidate(idx) {
+            currentCandIdx = idx;
+            const c = candidatesData[idx];
+
+            document.querySelectorAll('.cand-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = "cand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "cand-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-indigo-100 transition";
+                }
+            });
+
+            document.getElementById('cand-name').textContent = c.name;
+            document.getElementById('cand-status').textContent = c.status;
+            document.getElementById('cand-dossier').textContent = c.dossier;
+            document.getElementById('cand-hint').textContent = c.hint;
+
+            document.getElementById('chk-pol').checked = false;
+            document.getElementById('chk-eco').checked = false;
+            document.getElementById('chk-law').checked = false;
+            document.getElementById('cand-feedback').classList.add('hidden');
+        }
+
+        function checkCandidateReview() {
+            const c = candidatesData[currentCandIdx];
+            const selected = [];
+            if (document.getElementById('chk-pol').checked) selected.push('political');
+            if (document.getElementById('chk-eco').checked) selected.push('economic');
+            if (document.getElementById('chk-law').checked) selected.push('legal');
+
+            if (selected.length === 0) {
+                showToast('請至少勾選一項該國尚未達標的哥本哈根標準！', 'error');
+                return;
+            }
+
+            const isExactMatch = selected.length === c.missing.length && c.missing.every(m => selected.includes(m));
+            const fb = document.getElementById('cand-feedback');
+            fb.classList.remove('hidden');
+
+            if (isExactMatch) {
+                fb.className = 'mt-2.5 p-2.5 rounded-lg text-[11px] leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ${c.explanation}`;
+                markTaskDone('t6');
+                showToast(`審查精準！完全掌握 ${c.name} 的入盟卡關主因！`, 'success');
+            } else {
+                fb.className = 'mt-2.5 p-2.5 rounded-lg text-[11px] leading-relaxed bg-amber-50 border border-amber-200 text-amber-900';
+                fb.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> 判斷方向很接近了！參考提示再微調勾選項目，或直接看解析：${c.explanation}`;
+                markTaskDone('t6');
+                showToast('已顯示該國的哥本哈根標準審查解析！', 'info');
+            }
+        }
+
+        // --- 8. 小組基本資料更新與學習歷程成果單 (PNG) 生成 ---
+        const taskProgress = {
+            t1: false,
+            t2: false,
+            t3: false,
+            t4: false,
+            t5: false,
+            t6: false
+        };
+
+        function updateGroupInfo() {
+            const cls = document.getElementById('input-class').value.trim();
+            const grp = document.getElementById('input-group').value.trim();
+            const mem = document.getElementById('input-members').value.trim();
+            const badge = document.getElementById('group-status-badge');
+
+            if (cls || grp || mem) {
+                badge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold self-start sm:self-auto';
+                badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>已登錄：${cls || '未填班級'} ${grp ? '• ' + grp : ''}`;
+            } else {
+                badge.className = 'px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold self-start sm:self-auto';
+                badge.innerHTML = `<i class="fa-solid fa-pen-to-square mr-1"></i>尚未登錄組別資料`;
+            }
+        }
+
+        function markTaskDone(taskKey) {
+            if (!taskProgress[taskKey]) {
+                taskProgress[taskKey] = true;
+                const badgeEl = document.getElementById('badge-' + taskKey);
+                if (badgeEl) {
+                    badgeEl.className = 'p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold flex items-center gap-2 transition';
+                    const icon = badgeEl.querySelector('i');
+                    if (icon) icon.className = 'fa-solid fa-circle-check text-emerald-600';
+                }
+                const doneCount = Object.values(taskProgress).filter(Boolean).length;
+                document.getElementById('progress-counter').textContent = `${doneCount} / 6 項`;
+            }
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 8) {
+            const chars = text.split('');
+            let line = '';
+            let lineCount = 0;
+            for (let n = 0; n < chars.length; n++) {
+                if (chars[n] === '\n') {
+                    ctx.fillText(line, x, y);
+                    line = '';
+                    y += lineHeight;
+                    lineCount++;
+                    if (lineCount >= maxLines) break;
+                    continue;
+                }
+                const testLine = line + chars[n];
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line, x, y);
+                    line = chars[n];
+                    y += lineHeight;
+                    lineCount++;
+                    if (lineCount >= maxLines) break;
+                } else {
+                    line = testLine;
+                }
+            }
+            if (lineCount < maxLines && line) {
+                ctx.fillText(line, x, y);
+                y += lineHeight;
+            }
+            return y;
+        }
+
+        function drawRoundRect(ctx, x, y, width, height, radius, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fill) {
+                ctx.fillStyle = fill;
+                ctx.fill();
+            }
+            if (stroke) {
+                ctx.strokeStyle = stroke;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        function generatePortfolioPNG() {
+            const cls = document.getElementById('input-class').value.trim() || '未填寫班級';
+            const grp = document.getElementById('input-group').value.trim() || '未填寫組別';
+            const mem = document.getElementById('input-members').value.trim() || '未填寫組員名單';
+            const reflection = document.getElementById('input-reflection').value.trim() || '（本組尚未填寫文字反思，建議於網頁中補充小組討論結論後重新匯出）';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 1600;
+            const ctx = canvas.getContext('2d');
+
+            // 1. 背景底色
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 外框線
+            drawRoundRect(ctx, 36, 36, 1128, 1528, 24, '#ffffff', '#cbd5e1');
+
+            // 2. 頂部深藍標題橫幅
+            drawRoundRect(ctx, 36, 36, 1128, 210, 24, '#1e1b4b', null);
+            ctx.fillStyle = '#1e1b4b';
+            ctx.fillRect(36, 180, 1128, 66);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+            ctx.fillText('108課綱部定必修高中地理 • 數位探究歷程學習成果單', 80, 95);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 44px "Noto Sans TC", sans-serif';
+            ctx.fillText('歐洲文明的發展與擴散', 80, 155);
+
+            ctx.fillStyle = '#c7d2fe';
+            ctx.font = '22px "Noto Sans TC", sans-serif';
+            ctx.fillText('核心問題：國家間的「競爭」與「合作」如何帶動歐洲的發展？', 80, 205);
+
+            // 3. 小組基本資料卡
+            drawRoundRect(ctx, 76, 280, 1048, 190, 16, '#f1f5f9', '#cbd5e1');
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+            ctx.fillText('壹、小組基本資料', 106, 325);
+
+            ctx.font = '22px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = '#334155';
+            ctx.fillText(`班級：${cls}`, 106, 372);
+            ctx.fillText(`組別：${grp}`, 560, 372);
+            wrapCanvasText(ctx, `組員：${mem}`, 106, 418, 980, 34, 2);
+
+            // 4. 四大模組探究歷程檢核紀錄
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+            ctx.fillText('貳、數位互動探究任務完成紀錄', 80, 525);
+
+            const doneCount = Object.values(taskProgress).filter(Boolean).length;
+            ctx.fillStyle = '#4f46e5';
+            ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+            ctx.fillText(`完成度：${doneCount} / 6 項`, 940, 525);
+
+            const tasksList = [
+                { key: 't1', title: '【任務一】名畫裡的地理密碼', desc: '透過莫內、杜菲等畫作線索，推論歐洲海洋性、地中海型與高地氣候區位。' },
+                { key: 't2', title: '【任務二-1】工業革命與海外擴張時間軸', desc: '釐清地理大發現、工業革命、海外殖民、民主思潮與世界大戰之因果時序。' },
+                { key: 't3', title: '【任務二-2】微醺的全球化：葡萄酒路線', desc: '追蹤16–19世紀釀酒葡萄跨洲擴散路線，並解讀南半球地中海型氣候酒標。' },
+                { key: 't4', title: '【任務三】歐盟統合四部曲與產業空間分工', desc: '掌握關稅同盟、申根區、歐元與東擴進程，並完成福斯汽車歐洲設廠區位決策。' },
+                { key: 't5', title: '【任務四-1】2015 難民危機與國家利益衝突', desc: '分析實際湧入與GDP配額落差，理解西巴爾幹路徑門戶壓力與主權矛盾。' },
+                { key: 't6', title: '【任務四-2】歐盟東擴門檻：哥本哈根標準審查', desc: '檢核土耳其、塞爾維亞、阿爾巴尼亞與蒙特內哥羅在政治、經濟與法律標準之挑戰。' }
+            ];
+
+            let curY = 555;
+            tasksList.forEach(item => {
+                const isDone = taskProgress[item.key];
+                drawRoundRect(ctx, 76, curY, 1048, 86, 12, isDone ? '#ecfdf5' : '#f8fafc', isDone ? '#6ee7b7' : '#e2e8f0');
+
+                // 狀態徽章
+                drawRoundRect(ctx, 96, curY + 22, 110, 42, 8, isDone ? '#059669' : '#94a3b8', null);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+                ctx.fillText(isDone ? '✓ 已完成' : '未完成', 114, curY + 49);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
+                ctx.fillText(item.title, 226, curY + 37);
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '18px "Noto Sans TC", sans-serif';
+                ctx.fillText(item.desc, 226, curY + 67);
+
+                curY += 100;
+            });
+
+            // 5. 核心問題小組總結反思
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+            ctx.fillText('參、小組核心問題總結與地理思辨', 80, 1195);
+
+            drawRoundRect(ctx, 76, 1215, 1048, 220, 16, '#fffbeb', '#fcd34d');
+            ctx.fillStyle = '#78350f';
+            ctx.font = '21px "Noto Sans TC", sans-serif';
+            wrapCanvasText(ctx, reflection, 106, 1258, 988, 36, 5);
+
+            // 6. 底部簽章與製作者資訊
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '18px "Noto Sans TC", sans-serif';
+            ctx.fillText(`輸出時間：${dateStr}`, 80, 1485);
+            ctx.fillText('教師評閱／簽章欄：______________________', 700, 1485);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+            ctx.fillText('製作者：地理學科中心教學資源研發團隊（原教案研發：王耀輝、廖俊瑋、呂展曄）', 80, 1528);
+
+            // 輸出 DataURL 並顯示預覽
+            const dataUrl = canvas.toDataURL('image/png');
+            const previewImg = document.getElementById('portfolio-preview-img');
+            const downloadBtn = document.getElementById('download-png-btn');
+            const previewBox = document.getElementById('portfolio-preview-box');
+
+            previewImg.src = dataUrl;
+            downloadBtn.href = dataUrl;
+            const safeFileName = `${cls}_${grp}_歐洲文明的發展與擴散_學習成果單.png`.replace(/\s+/g, '_');
+            downloadBtn.download = safeFileName;
+
+            previewBox.classList.remove('hidden');
+            previewBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('探究歷程學習成果單 (PNG) 已生成！可點擊下載保存！', 'success');
+        }
+
+        // --- 頁面初始化 ---
+        window.onload = function() {
+            selectPainting(0);
+            initHistoryCards();
+            initWineLabels();
+            filterVW('all');
+            renderRefugeeChart('actual');
+            selectCandidate(0);
+        };
+    </script>
+</body>
+</html>
